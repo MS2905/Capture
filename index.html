@@ -3,20 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Support | CricHeroes Capture</title>
+<title>CricHeroes Capture — Internal Portal</title>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background: #f0f4f8;
-  color: #1a202c;
+  background: #f2f2f2;
+  color: #1a1a1a;
   min-height: 100vh;
 }
 
 /* ── Header ── */
 .header {
-  background: #1a1a2e;
+  background: #103c3a;
   color: white;
   padding: 0 24px;
   display: flex;
@@ -33,13 +33,6 @@ body {
   padding-right: 32px; border-right: 1px solid rgba(255,255,255,0.1);
   flex-shrink: 0;
 }
-.header-logo {
-  width: 34px; height: 34px;
-  background: #e63946;
-  border-radius: 7px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 18px;
-}
 .header-title { font-size: 16px; font-weight: 700; }
 .header-sub { font-size: 11px; color: #94a3b8; margin-top: 1px; }
 .main-nav {
@@ -54,7 +47,7 @@ body {
   white-space: nowrap;
 }
 .nav-btn:hover { color: white; background: rgba(255,255,255,0.05); }
-.nav-btn.active { color: white; border-bottom-color: #e63946; }
+.nav-btn.active { color: white; border-bottom-color: #e21c28; }
 .nav-btn .nav-icon { font-size: 16px; }
 
 /* ── Layout ── */
@@ -103,7 +96,7 @@ body {
   display: inline-block; padding: 3px 10px; border-radius: 12px;
   font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px;
 }
-.tag-blue { background: #dbeafe; color: #1e40af; }
+.tag-blue { background: #e1fffe; color: #103c3a; }
 .tag-green { background: #d1fae5; color: #065f46; }
 .tag-red { background: #fee2e2; color: #991b1b; }
 .tag-yellow { background: #fef3c7; color: #92400e; }
@@ -119,8 +112,8 @@ tr:hover td { background: #fafafa; }
 
 .note-box {
   margin-top: 12px; padding: 12px 14px;
-  background: #eff6ff; border-left: 3px solid #3b82f6;
-  border-radius: 6px; font-size: 13px; color: #1e40af; line-height: 1.6;
+  background: #e1fffe; border-left: 3px solid #18958f;
+  border-radius: 6px; font-size: 13px; color: #103c3a; line-height: 1.6;
 }
 .tip-box {
   margin-top: 12px; padding: 12px 14px;
@@ -134,7 +127,7 @@ tr:hover td { background: #fafafa; }
 }
 .escalate-box {
   margin-top: 12px; padding: 12px 14px;
-  background: #fef2f2; border-left: 3px solid #e63946;
+  background: #fef2f2; border-left: 3px solid #e21c28;
   border-radius: 6px; font-size: 13px; color: #991b1b; line-height: 1.6;
 }
 .escalate-box strong, .warn-box strong, .tip-box strong, .note-box strong {
@@ -143,7 +136,7 @@ tr:hover td { background: #fafafa; }
 
 /* ── PRE-SALES ── */
 .ps-hero {
-  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  background: linear-gradient(135deg, #103c3a 0%, #0c2928 100%);
   color: white; border-radius: 14px; padding: 28px 28px;
   margin-bottom: 20px; position: relative; overflow: hidden;
 }
@@ -162,7 +155,7 @@ tr:hover td { background: #fafafa; }
   background: white; border-radius: 10px; padding: 16px 18px;
   border: 1px solid #f1f5f9; box-shadow: 0 1px 3px rgba(0,0,0,0.05);
 }
-.customer-card .ctype { font-size: 13px; font-weight: 700; margin-bottom: 5px; color: #1a202c; }
+.customer-card .ctype { font-size: 13px; font-weight: 700; margin-bottom: 5px; color: #1a1a1a; }
 .customer-card .cpain { font-size: 12px; color: #64748b; line-height: 1.5; }
 .customer-card .cicon { font-size: 24px; margin-bottom: 8px; }
 
@@ -176,7 +169,7 @@ tr:hover td { background: #fafafa; }
   display: flex; gap: 12px; align-items: flex-start;
 }
 .usp-num {
-  background: #e63946; color: white; border-radius: 6px;
+  background: #e21c28; color: white; border-radius: 6px;
   width: 26px; height: 26px; display: flex; align-items: center;
   justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0;
   margin-top: 1px;
@@ -193,18 +186,18 @@ tr:hover td { background: #fafafa; }
 }
 .spec-key { font-size: 11px; color: #64748b; text-transform: uppercase;
             letter-spacing: 0.4px; font-weight: 600; margin-bottom: 3px; }
-.spec-val { font-size: 15px; font-weight: 600; color: #1a202c; }
+.spec-val { font-size: 15px; font-weight: 600; color: #1a1a1a; }
 
 .kit-grid {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
   gap: 10px; margin-top: 10px;
 }
 .kit-item {
-  background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px;
+  background: #e1fffe; border: 1px solid #43dbd3; border-radius: 8px;
   padding: 14px 14px; text-align: center;
 }
 .kit-icon { font-size: 24px; margin-bottom: 6px; }
-.kit-name { font-size: 13px; font-weight: 600; color: #15803d; }
+.kit-name { font-size: 13px; font-weight: 600; color: #103c3a; }
 
 .video-grid {
   display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 10px;
@@ -220,7 +213,7 @@ tr:hover td { background: #fafafa; }
   text-decoration: none; transition: opacity 0.15s;
 }
 .video-link:hover { opacity: 0.8; }
-.vl-en { background: #dbeafe; color: #1d4ed8; }
+.vl-en { background: #e1fffe; color: #18958f; }
 .vl-hi { background: #fce7f3; color: #9d174d; }
 
 .faq-q { font-size: 14px; font-weight: 600; flex: 1; padding-right: 12px; }
@@ -243,11 +236,11 @@ tr:hover td { background: #fafafa; }
 .step-header:hover { background: #fafafa; }
 .step-num {
   width: 36px; height: 36px; border-radius: 50%;
-  background: #1a1a2e; color: white;
+  background: #103c3a; color: white;
   display: flex; align-items: center; justify-content: center;
   font-size: 15px; font-weight: 700; flex-shrink: 0;
 }
-.step-card.done .step-num { background: #22c55e; }
+.step-card.done .step-num { background: #18958f; }
 .step-info { flex: 1; }
 .step-title { font-size: 15px; font-weight: 700; }
 .step-owner { font-size: 12px; color: #94a3b8; margin-top: 2px; }
@@ -268,7 +261,7 @@ tr:hover td { background: #fafafa; }
 .checklist li:last-child { border-bottom: none; }
 .checklist input[type=checkbox] {
   width: 16px; height: 16px; margin-top: 2px; cursor: pointer;
-  accent-color: #e63946; flex-shrink: 0;
+  accent-color: #18958f; flex-shrink: 0;
 }
 .checklist label { cursor: pointer; }
 .checklist input:checked + label { text-decoration: line-through; color: #94a3b8; }
@@ -287,12 +280,12 @@ tr:hover td { background: #fafafa; }
   background: #f8fafc; border-radius: 8px; padding: 10px 14px;
   border: 1px solid #e2e8f0; font-size: 13px;
 }
-.completion-item input[type=checkbox] { accent-color: #22c55e; flex-shrink: 0; }
+.completion-item input[type=checkbox] { accent-color: #18958f; flex-shrink: 0; }
 
 /* ── SUPPORT ── */
 .chat-intro {
   background: white; border-radius: 12px; padding: 20px 24px;
-  margin-bottom: 16px; border-left: 4px solid #e63946;
+  margin-bottom: 16px; border-left: 4px solid #e21c28;
   box-shadow: 0 1px 4px rgba(0,0,0,0.06);
 }
 .chat-intro h2 { font-size: 16px; margin-bottom: 6px; }
@@ -307,7 +300,7 @@ tr:hover td { background: #fafafa; }
   font-size: 14px; font-weight: 500; color: #64748b; border: none;
   background: transparent; transition: all 0.2s; border-bottom: 3px solid transparent;
 }
-.support-tab.active { color: #e63946; border-bottom-color: #e63946; background: #fff5f5; }
+.support-tab.active { color: #e21c28; border-bottom-color: #e21c28; background: #ffe9ee; }
 .support-tab:hover:not(.active) { background: #fafafa; }
 
 .support-view { display: none; }
@@ -330,7 +323,7 @@ tr:hover td { background: #fafafa; }
   display: flex; align-items: center; justify-content: center;
   font-size: 13px; flex-shrink: 0; font-weight: 700;
 }
-.msg.bot .msg-avatar { background: #e63946; color: white; }
+.msg.bot .msg-avatar { background: #e21c28; color: white; }
 .msg.user .msg-avatar { background: #e2e8f0; color: #475569; }
 .msg-bubble {
   max-width: 78%; padding: 12px 16px; border-radius: 14px;
@@ -340,9 +333,9 @@ tr:hover td { background: #fafafa; }
   background: #f8fafc; border: 1px solid #e2e8f0; border-top-left-radius: 4px;
 }
 .msg.user .msg-bubble {
-  background: #1a1a2e; color: white; border-top-right-radius: 4px;
+  background: #103c3a; color: white; border-top-right-radius: 4px;
 }
-.msg-bubble strong { display: block; margin-bottom: 4px; color: #e63946; }
+.msg-bubble strong { display: block; margin-bottom: 4px; color: #e21c28; }
 .msg-bubble .s-warn {
   margin-top: 10px; padding: 10px 12px; background: #fff7ed;
   border-left: 3px solid #f59e0b; border-radius: 6px;
@@ -351,17 +344,17 @@ tr:hover td { background: #fafafa; }
 .msg-bubble .s-warn::before { content: "⚠️ Special Case: "; font-weight: 600; }
 .msg-bubble .s-esc {
   margin-top: 10px; padding: 10px 12px; background: #fef2f2;
-  border-left: 3px solid #e63946; border-radius: 6px;
+  border-left: 3px solid #e21c28; border-radius: 6px;
   font-size: 13px; color: #991b1b;
 }
 .msg-bubble .s-esc::before { content: "🚨 Escalate: "; font-weight: 600; }
 .suggestions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .chip {
-  background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;
+  background: #e1fffe; color: #18958f; border: 1px solid #43dbd3;
   border-radius: 20px; padding: 5px 12px; font-size: 12px;
   cursor: pointer; transition: background 0.15s;
 }
-.chip:hover { background: #dbeafe; }
+.chip:hover { background: #a7fcf6; }
 .chat-input-row {
   display: flex; gap: 10px; padding: 14px 16px;
   border-top: 1px solid #e2e8f0; background: #fafafa;
@@ -370,12 +363,12 @@ tr:hover td { background: #fafafa; }
   flex: 1; border: 1.5px solid #e2e8f0; border-radius: 8px;
   padding: 10px 14px; font-size: 14px; outline: none; transition: border-color 0.2s;
 }
-.chat-input:focus { border-color: #e63946; }
+.chat-input:focus { border-color: #e21c28; }
 .chat-send {
-  background: #e63946; color: white; border: none; border-radius: 8px;
+  background: #e21c28; color: white; border: none; border-radius: 8px;
   padding: 10px 18px; font-size: 14px; font-weight: 600; cursor: pointer;
 }
-.chat-send:hover { background: #c0303b; }
+.chat-send:hover { background: #ca1c22; }
 
 .browse-search { position: relative; margin-bottom: 16px; }
 .browse-search input {
@@ -384,7 +377,7 @@ tr:hover td { background: #fafafa; }
   background: white; outline: none; transition: border-color 0.2s;
   box-shadow: 0 1px 4px rgba(0,0,0,0.05);
 }
-.browse-search input:focus { border-color: #e63946; }
+.browse-search input:focus { border-color: #e21c28; }
 .browse-search::before {
   content: "🔍"; position: absolute; left: 14px; top: 50%;
   transform: translateY(-50%); font-size: 15px;
@@ -410,7 +403,7 @@ tr:hover td { background: #fafafa; }
 .sol-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #64748b; margin-top: 12px; margin-bottom: 5px; }
 .sol-text { font-size: 14px; line-height: 1.7; color: #374151; white-space: pre-line; }
 .cat-power { background: #fee2e2; color: #991b1b; }
-.cat-connectivity { background: #dbeafe; color: #1e40af; }
+.cat-connectivity { background: #e1fffe; color: #103c3a; }
 .cat-streaming { background: #d1fae5; color: #065f46; }
 .cat-app { background: #ede9fe; color: #5b21b6; }
 .cat-video { background: #fef3c7; color: #92400e; }
@@ -421,13 +414,81 @@ tr:hover td { background: #fafafa; }
 .footer {
   text-align: center; padding: 20px; font-size: 12px; color: #94a3b8; margin-top: 8px;
 }
+
+/* ── Onboarding Multi-Customer ── */
+.ob-btn-primary {
+  background: #e21c28; color: white; border: none; border-radius: 8px;
+  padding: 10px 18px; font-size: 14px; font-weight: 600; cursor: pointer;
+  white-space: nowrap; transition: background 0.2s;
+}
+.ob-btn-primary:hover { background: #ca1c22; }
+.ob-btn-back {
+  background: #f1f5f9; border: none; border-radius: 8px;
+  padding: 8px 14px; font-size: 13px; font-weight: 600; color: #475569; cursor: pointer;
+}
+.ob-btn-back:hover { background: #e2e8f0; }
+.ob-btn-delete {
+  background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px;
+  padding: 8px 14px; font-size: 13px; font-weight: 600; color: #e21c28; cursor: pointer;
+}
+.ob-btn-delete:hover { background: #fee2e2; }
+
+#ob-empty {
+  text-align: center; padding: 60px 20px; color: #94a3b8;
+}
+
+.ob-customer-card {
+  background: white; border-radius: 12px; padding: 18px 22px;
+  border: 1px solid #f1f5f9; box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  margin-bottom: 12px; cursor: pointer; transition: box-shadow 0.2s, border-color 0.2s;
+  display: flex; align-items: center; gap: 16px;
+}
+.ob-customer-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.1); border-color: #e2e8f0; }
+.ob-avatar {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: #103c3a; color: white; display: flex; align-items: center;
+  justify-content: center; font-size: 16px; font-weight: 700; flex-shrink: 0;
+}
+.ob-card-info { flex: 1; min-width: 0; }
+.ob-card-name { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+.ob-card-meta { font-size: 12px; color: #64748b; }
+.ob-progress-wrap { width: 140px; flex-shrink: 0; }
+.ob-progress-label { font-size: 11px; color: #64748b; margin-bottom: 5px; display: flex; justify-content: space-between; }
+.ob-progress-bar-bg { background: #f1f5f9; border-radius: 99px; height: 6px; overflow: hidden; }
+.ob-progress-bar-fill { background: #18958f; height: 100%; border-radius: 99px; transition: width 0.3s; }
+.ob-status-badge {
+  padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700;
+  white-space: nowrap; flex-shrink: 0;
+}
+.ob-status-new { background: #f1f5f9; color: #64748b; }
+.ob-status-progress { background: #fef3c7; color: #92400e; }
+.ob-status-done { background: #e1fffe; color: #103c3a; }
+
+.ob-modal-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.5); z-index: 200;
+  align-items: center; justify-content: center;
+}
+.ob-modal-overlay.visible { display: flex; }
+.ob-modal {
+  background: white; border-radius: 14px; padding: 28px;
+  width: 100%; max-width: 460px; margin: 16px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  animation: fadeIn 0.2s ease;
+}
+.ob-field { margin-bottom: 16px; }
+.ob-field label { display: block; font-size: 13px; font-weight: 600; color: #374151; margin-bottom: 6px; }
+.ob-field input, .ob-field select {
+  width: 100%; padding: 10px 14px; border: 1.5px solid #e2e8f0; border-radius: 8px;
+  font-size: 14px; outline: none; transition: border-color 0.2s; background: white;
+}
+.ob-field input:focus, .ob-field select:focus { border-color: #e21c28; }
 </style>
 </head>
 <body>
 
 <div class="header">
   <div class="header-brand">
-    <div class="header-logo">📷</div>
     <div>
       <div class="header-title">CricHeroes Capture</div>
       <div class="header-sub">Internal Team Portal</div>
@@ -458,29 +519,6 @@ tr:hover td { background: #fafafa; }
     <p>The world's most hassle-free cricket streaming camera. Full remote access, zero human intervention, AI-powered features — built for ground owners, tournament organisers, leagues, and associations.</p>
   </div>
 
-  <div class="section-label">Who to sell to</div>
-  <div class="customer-grid">
-    <div class="customer-card">
-      <div class="cicon">🏟️</div>
-      <div class="ctype">Ground Owners</div>
-      <div class="cpain">No dedicated camera operator needed — runs fully remotely</div>
-    </div>
-    <div class="customer-card">
-      <div class="cicon">🏆</div>
-      <div class="ctype">Tournament Organisers</div>
-      <div class="cpain">Professional streams without hiring a crew</div>
-    </div>
-    <div class="customer-card">
-      <div class="cicon">🤝</div>
-      <div class="ctype">Leagues & Associations</div>
-      <div class="cpain">Consistent, high-quality streaming across multiple grounds</div>
-    </div>
-    <div class="customer-card">
-      <div class="cicon">🎓</div>
-      <div class="ctype">Cricket Academies</div>
-      <div class="cpain">Affordable way to give players match footage</div>
-    </div>
-  </div>
 
   <div class="section-label">Key selling points</div>
   <div class="usp-grid">
@@ -535,7 +573,7 @@ tr:hover td { background: #fafafa; }
     <div class="kit-grid" style="margin-top:16px;">
       <div class="kit-item"><div class="kit-icon">📷</div><div class="kit-name">Capture Device</div></div>
       <div class="kit-item"><div class="kit-icon">🔌</div><div class="kit-name">65W Adapter</div></div>
-      <div class="kit-item"><div class="kit-icon">🔋</div><div class="kit-name">20,000 mAh Power Bank</div></div>
+      <div class="kit-item"><div class="kit-icon">🔋</div><div class="kit-name">20,000 mAh Power Bank</div><div style="font-size:10px;color:#1e40af;font-weight:600;margin-top:4px;">India only</div></div>
       <div class="kit-item"><div class="kit-icon">🔗</div><div class="kit-name">Type-C Cable</div></div>
     </div>
     <div class="tip-box" style="margin-top:14px;">
@@ -571,14 +609,17 @@ tr:hover td { background: #fafafa; }
 
   <div class="section-label">Setup videos — share with prospects</div>
   <div class="card" style="padding:0 22px 20px;">
-    <div class="video-grid" style="margin-top:16px;">
-      <div class="video-item"><div class="video-topic">Wi-Fi Setup</div><div class="video-links"><a class="video-link vl-en" href="https://youtu.be/SyF50sp5-EI" target="_blank">EN</a><a class="video-link vl-hi" href="https://youtu.be/NslVb2SADoU" target="_blank">HI</a></div></div>
-      <div class="video-item"><div class="video-topic">SIM Card Setup</div><div class="video-links"><a class="video-link vl-en" href="https://youtu.be/jjlEYLlfA1w" target="_blank">EN</a><a class="video-link vl-hi" href="https://youtu.be/XKIcDnfsoOo" target="_blank">HI</a></div></div>
-      <div class="video-item"><div class="video-topic">Add Live Streamer Video</div><div class="video-links"><a class="video-link vl-en" href="https://youtu.be/3wNPiqn4pwk" target="_blank">EN</a><a class="video-link vl-hi" href="https://youtu.be/kRK-8g8qPvs" target="_blank">HI</a></div></div>
-      <div class="video-item"><div class="video-topic">Capture with Wi-Fi (overview)</div><div class="video-links"><a class="video-link vl-en" href="https://youtu.be/VUhb-lp9kJM?si=daDqL0tyZkDB53VJ" target="_blank">EN</a></div></div>
-      <div class="video-item"><div class="video-topic">Capture with SIM (overview)</div><div class="video-links"><a class="video-link vl-en" href="https://youtu.be/AJkhgpG0KhA?si=Jc3SVMCNCZT484QB" target="_blank">EN</a></div></div>
-      <div class="video-item"><div class="video-topic">Moving Capture Streams</div><div class="video-links"><a class="video-link vl-en" href="https://www.youtube.com/watch?v=_UgGIh1zCDs" target="_blank">EN</a><a class="video-link vl-hi" href="https://www.youtube.com/live/nrFNa8cDHGM?si=tdt4_7jnzr36aj1X" target="_blank">HI</a></div></div>
-    </div>
+    <table style="margin-top:16px;">
+      <thead><tr><th>Topic</th><th>English</th><th>Hindi</th></tr></thead>
+      <tbody>
+        <tr><td>Wi-Fi Setup</td><td><a class="video-link vl-en" href="https://youtu.be/SyF50sp5-EI" target="_blank">▶ Watch</a></td><td><a class="video-link vl-hi" href="https://youtu.be/NslVb2SADoU" target="_blank">▶ Watch</a></td></tr>
+        <tr><td>SIM Card Setup</td><td><a class="video-link vl-en" href="https://youtu.be/jjlEYLlfA1w" target="_blank">▶ Watch</a></td><td><a class="video-link vl-hi" href="https://youtu.be/XKIcDnfsoOo" target="_blank">▶ Watch</a></td></tr>
+        <tr><td>Add Live Streamer Video</td><td><a class="video-link vl-en" href="https://youtu.be/3wNPiqn4pwk" target="_blank">▶ Watch</a></td><td><a class="video-link vl-hi" href="https://youtu.be/kRK-8g8qPvs" target="_blank">▶ Watch</a></td></tr>
+        <tr><td>Capture with Wi-Fi (overview)</td><td><a class="video-link vl-en" href="https://youtu.be/VUhb-lp9kJM?si=daDqL0tyZkDB53VJ" target="_blank">▶ Watch</a></td><td style="color:#94a3b8;font-size:13px;">—</td></tr>
+        <tr><td>Capture with SIM Card (overview)</td><td><a class="video-link vl-en" href="https://youtu.be/AJkhgpG0KhA?si=Jc3SVMCNCZT484QB" target="_blank">▶ Watch</a></td><td style="color:#94a3b8;font-size:13px;">—</td></tr>
+        <tr><td>Moving Capture Streams</td><td colspan="2"><a class="video-link vl-en" href="https://www.youtube.com/watch?v=_UgGIh1zCDs" target="_blank">▶ Watch</a> &nbsp;<a class="video-link vl-en" href="https://www.youtube.com/live/nrFNa8cDHGM?si=tdt4_7jnzr36aj1X" target="_blank">▶ Watch</a></td></tr>
+      </tbody>
+    </table>
   </div>
 
   <div class="section-label">Handoff to onboarding</div>
@@ -601,159 +642,68 @@ tr:hover td { background: #fafafa; }
 ════════════════════════════════════════ -->
 <div class="section" id="section-onboarding">
 
-  <div class="page-title">Onboarding Checklist</div>
-  <div class="page-sub">Trigger after payment is received. Follow all steps in order.</div>
-
-  <!-- Step 1 -->
-  <div class="step-card" id="step1">
-    <div class="step-header" onclick="toggleStep('step1')">
-      <div class="step-num">1</div>
-      <div class="step-info">
-        <div class="step-title">Prepare the Contract & Add to Sales Sheet</div>
-        <div class="step-owner">Owner: Sales Team</div>
+  <!-- LIST VIEW -->
+  <div id="ob-list">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap;gap:12px;">
+      <div>
+        <div class="page-title">Onboardings</div>
+        <div class="page-sub">One checklist per customer. Track each independently.</div>
       </div>
-      <div class="step-arrow">▾</div>
+      <button class="ob-btn-primary" onclick="showObModal()">+ New Onboarding</button>
     </div>
-    <div class="step-body">
-      <ul class="checklist">
-        <li><input type="checkbox" id="s1c1"><label for="s1c1">Prepare the contract and warranty card</label></li>
-        <li><input type="checkbox" id="s1c2"><label for="s1c2">Send both documents to the customer via email</label></li>
-        <li><input type="checkbox" id="s1c3"><label for="s1c3">Obtain the <strong>signed contract</strong> from the customer before proceeding</label></li>
-        <li><input type="checkbox" id="s1c4"><label for="s1c4">Add customer details to the Capture Sales Sheet for shipping</label></li>
-      </ul>
-      <div class="note-box" style="margin-top:14px;"><strong>🔗 Links needed</strong>Add the Capture Sales Sheet link and Warranty Card template link here.</div>
+    <div id="ob-cards"></div>
+    <div id="ob-empty">
+      <div style="font-size:40px;margin-bottom:12px;">📋</div>
+      <div style="font-size:16px;font-weight:600;margin-bottom:6px;color:#374151;">No onboardings yet</div>
+      <div style="font-size:14px;">Click "+ New Onboarding" when a customer makes a purchase.</div>
     </div>
   </div>
 
-  <!-- Step 2 -->
-  <div class="step-card" id="step2">
-    <div class="step-header" onclick="toggleStep('step2')">
-      <div class="step-num">2</div>
-      <div class="step-info">
-        <div class="step-title">Device Shipping & Access Setup</div>
-        <div class="step-owner">Owner: Sales / Operations Team</div>
+  <!-- DETAIL VIEW -->
+  <div id="ob-detail" style="display:none;">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:22px;flex-wrap:wrap;">
+      <button class="ob-btn-back" onclick="showObList()">← All Onboardings</button>
+      <div style="flex:1;">
+        <div class="page-title" id="ob-detail-name" style="margin-bottom:2px;"></div>
+        <div style="font-size:13px;color:#64748b;" id="ob-detail-meta"></div>
       </div>
-      <div class="step-arrow">▾</div>
+      <button class="ob-btn-delete" onclick="confirmDeleteOb()">🗑 Delete</button>
     </div>
-    <div class="step-body">
-      <ul class="checklist">
-        <li><input type="checkbox" id="s2c1"><label for="s2c1">Confirm shipping address with the customer</label></li>
-        <li><input type="checkbox" id="s2c2"><label for="s2c2">Dispatch the Capture device</label></li>
-        <li><input type="checkbox" id="s2c3"><label for="s2c3">Share the assigned <strong>Device ID</strong> with the customer once the device is shipped</label></li>
-      </ul>
-      <div class="warn-box" style="margin-top:14px;"><strong>⚠️ Important</strong>Do not share the Device ID before the device has been physically shipped.</div>
-      <div class="section-label" style="margin-top:16px;">Verify kit contents before shipping</div>
-      <table>
-        <thead><tr><th>Item</th><th>Status</th></tr></thead>
-        <tbody>
-          <tr><td>Capture Device</td><td>✅ Included</td></tr>
-          <tr><td>65W Adapter</td><td>✅ Included</td></tr>
-          <tr><td>Type-C Cable</td><td>✅ Included</td></tr>
-          <tr><td>20,000 mAh Power Bank</td><td>✅ Included</td></tr>
-        </tbody>
-      </table>
-    </div>
+    <div id="ob-steps-container"></div>
   </div>
 
-  <!-- Step 3 -->
-  <div class="step-card" id="step3">
-    <div class="step-header" onclick="toggleStep('step3')">
-      <div class="step-num">3</div>
-      <div class="step-info">
-        <div class="step-title">Share the Required Accessories List</div>
-        <div class="step-owner">Owner: Sales / Support Team · Before device arrives</div>
+  <!-- MODAL -->
+  <div id="ob-modal-overlay" class="ob-modal-overlay" onclick="if(event.target===this)hideObModal()">
+    <div class="ob-modal">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+        <div style="font-size:17px;font-weight:700;">New Onboarding</div>
+        <button onclick="hideObModal()" style="background:none;border:none;font-size:20px;cursor:pointer;color:#94a3b8;">×</button>
       </div>
-      <div class="step-arrow">▾</div>
-    </div>
-    <div class="step-body">
-      <p style="font-size:14px;color:#64748b;margin-top:14px;">Ask the customer to arrange the following before the device arrives:</p>
-      <ul class="checklist" style="margin-top:8px;">
-        <li><input type="checkbox" id="s3c1"><label for="s3c1"><strong>Tripod</strong> — to mount the Capture device at the ground</label></li>
-        <li><input type="checkbox" id="s3c2"><label for="s3c2"><strong>SIM Card</strong> — if the ground doesn't have Wi-Fi</label></li>
-        <li><input type="checkbox" id="s3c3"><label for="s3c3"><strong>Power Converter</strong> — if required for their country/region</label></li>
-      </ul>
-      <div class="tip-box" style="margin-top:14px;"><strong>💡 SIM tip</strong>Ask the customer which region they're in. We can recommend a provider already configured with the correct APN settings — this avoids connectivity issues later.</div>
-    </div>
-  </div>
-
-  <!-- Step 4 -->
-  <div class="step-card" id="step4">
-    <div class="step-header" onclick="toggleStep('step4')">
-      <div class="step-num">4</div>
-      <div class="step-info">
-        <div class="step-title">Verify the Streaming Setup</div>
-        <div class="step-owner">Owner: Support / Onboarding Team · Before first match</div>
+      <div class="ob-field">
+        <label>Customer Name <span style="color:#e21c28;">*</span></label>
+        <input type="text" id="ob-name" placeholder="e.g. Rajesh Kumar / Mumbai Cricket Club" />
       </div>
-      <div class="step-arrow">▾</div>
+      <div class="ob-field">
+        <label>Device ID</label>
+        <input type="text" id="ob-device" placeholder="e.g. CAP-0042" />
+      </div>
+      <div class="ob-field">
+        <label>Region / Country</label>
+        <input type="text" id="ob-region" placeholder="e.g. India, UAE, UK" />
+      </div>
+      <div class="ob-field">
+        <label>Streaming Destination</label>
+        <select id="ob-stream">
+          <option value="">Not decided yet</option>
+          <option value="youtube">Customer's YouTube Channel</option>
+          <option value="cricheroes">CricHeroes Channel</option>
+        </select>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:22px;">
+        <button class="ob-btn-primary" style="flex:1;" onclick="createOb()">Start Onboarding</button>
+        <button onclick="hideObModal()" style="padding:10px 18px;border:1px solid #e2e8f0;border-radius:8px;background:white;cursor:pointer;font-size:14px;color:#64748b;">Cancel</button>
+      </div>
     </div>
-    <div class="step-body">
-      <div class="section-label" style="margin-top:14px;">Confirm streaming destination</div>
-      <table>
-        <thead><tr><th>Option</th><th>Notes</th></tr></thead>
-        <tbody>
-          <tr><td><strong>CricHeroes Channel</strong></td><td>Simplest option — no extra setup required</td></tr>
-          <tr><td><strong>Customer's Own YouTube Channel</strong> ✅ Recommended</td><td>Gives customer full control and branding</td></tr>
-        </tbody>
-      </table>
-      <div class="section-label" style="margin-top:16px;">If streaming to YouTube — verify all of these</div>
-      <ul class="checklist">
-        <li><input type="checkbox" id="s4c1"><label for="s4c1">Live Streaming is enabled on the YouTube account (activation takes up to 24 hours)</label></li>
-        <li><input type="checkbox" id="s4c2"><label for="s4c2"><strong>Feature Eligibility</strong> is enabled in YouTube Studio</label></li>
-        <li><input type="checkbox" id="s4c3"><label for="s4c3">Account Verification is completed</label></li>
-        <li><input type="checkbox" id="s4c4"><label for="s4c4">Reference screenshot shared with customer if needed</label></li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- Setup Videos -->
-  <div class="section-label">Setup videos — share based on connectivity type</div>
-  <div class="card" style="padding:0 22px 20px;">
-    <div class="video-grid" style="margin-top:16px;">
-      <div class="video-item"><div class="video-topic">Wi-Fi Setup</div><div class="video-links"><a class="video-link vl-en" href="https://youtu.be/SyF50sp5-EI" target="_blank">EN</a><a class="video-link vl-hi" href="https://youtu.be/NslVb2SADoU" target="_blank">HI</a></div></div>
-      <div class="video-item"><div class="video-topic">SIM Card Setup</div><div class="video-links"><a class="video-link vl-en" href="https://youtu.be/jjlEYLlfA1w" target="_blank">EN</a><a class="video-link vl-hi" href="https://youtu.be/XKIcDnfsoOo" target="_blank">HI</a></div></div>
-      <div class="video-item"><div class="video-topic">Add Live Streamer Video</div><div class="video-links"><a class="video-link vl-en" href="https://youtu.be/3wNPiqn4pwk" target="_blank">EN</a><a class="video-link vl-hi" href="https://youtu.be/kRK-8g8qPvs" target="_blank">HI</a></div></div>
-      <div class="video-item"><div class="video-topic">Capture with Wi-Fi (overview)</div><div class="video-links"><a class="video-link vl-en" href="https://youtu.be/VUhb-lp9kJM?si=daDqL0tyZkDB53VJ" target="_blank">EN</a></div></div>
-      <div class="video-item"><div class="video-topic">Capture with SIM (overview)</div><div class="video-links"><a class="video-link vl-en" href="https://youtu.be/AJkhgpG0KhA?si=Jc3SVMCNCZT484QB" target="_blank">EN</a></div></div>
-      <div class="video-item"><div class="video-topic">Moving Capture Streams</div><div class="video-links"><a class="video-link vl-en" href="https://www.youtube.com/watch?v=_UgGIh1zCDs" target="_blank">EN</a><a class="video-link vl-hi" href="https://www.youtube.com/live/nrFNa8cDHGM?si=tdt4_7jnzr36aj1X" target="_blank">HI</a></div></div>
-    </div>
-  </div>
-
-  <!-- LED Guide -->
-  <div class="section-label">LED indicator guide</div>
-  <div class="card" style="padding:14px 22px 18px;">
-    <div class="led-row"><div class="led-dot" style="background:#e63946;animation:blink 1s infinite;"></div><div class="led-status">Red — Blinking</div><div class="led-action">Camera starting up. Wait — this is normal.</div></div>
-    <div class="led-row"><div class="led-dot" style="background:#e63946;"></div><div class="led-status">Red — Stable</div><div class="led-action">Camera is ready. Waiting for internet.</div></div>
-    <div class="led-row"><div class="led-dot" style="background:#eab308;"></div><div class="led-status">Yellow</div><div class="led-action">No internet. Check SIM / Wi-Fi credentials.</div></div>
-    <div class="led-row"><div class="led-dot" style="background:#3b82f6;"></div><div class="led-status">Blue</div><div class="led-action">Internet connected. Camera is capturing.</div></div>
-    <div class="led-row"><div class="led-dot" style="background:#22c55e;"></div><div class="led-status">Green</div><div class="led-action">Camera is live. Stream is active.</div></div>
-  </div>
-
-  <!-- Completion Checklist -->
-  <div class="section-label">Onboarding sign-off checklist</div>
-  <div class="card" style="padding:16px 22px 20px;">
-    <div class="completion-grid">
-      <div class="completion-item"><input type="checkbox" id="fin1"><label for="fin1">Contract signed and filed</label></div>
-      <div class="completion-item"><input type="checkbox" id="fin2"><label for="fin2">Device shipped, Device ID shared</label></div>
-      <div class="completion-item"><input type="checkbox" id="fin3"><label for="fin3">Accessories checklist sent</label></div>
-      <div class="completion-item"><input type="checkbox" id="fin4"><label for="fin4">Streaming destination confirmed</label></div>
-      <div class="completion-item"><input type="checkbox" id="fin5"><label for="fin5">YouTube account verified (if applicable)</label></div>
-      <div class="completion-item"><input type="checkbox" id="fin6"><label for="fin6">Setup video shared with customer</label></div>
-      <div class="completion-item"><input type="checkbox" id="fin7"><label for="fin7">First test stream completed</label></div>
-      <div class="completion-item"><input type="checkbox" id="fin8"><label for="fin8">Customer can start/stop streams independently</label></div>
-    </div>
-  </div>
-
-  <!-- Escalation -->
-  <div class="section-label">Escalation</div>
-  <div class="card" style="padding:18px 22px;">
-    <p style="font-size:14px;color:#374151;line-height:1.6;">If an issue cannot be resolved remotely, escalate to the Product Team with:</p>
-    <ul style="margin-top:10px;padding-left:20px;font-size:14px;line-height:2;color:#374151;">
-      <li>Device ID</li>
-      <li>LED status at the time of the issue</li>
-      <li>Connectivity type (Wi-Fi or SIM)</li>
-      <li>Screenshot or video of the issue (if available)</li>
-      <li>Steps already tried</li>
-    </ul>
   </div>
 
 </div><!-- /onboarding -->
@@ -828,6 +778,7 @@ function showSection(name, btn) {
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
   document.getElementById('section-' + name).classList.add('active');
   btn.classList.add('active');
+  if (name === 'onboarding') { showObList(); }
 }
 function showSupportView(name, btn) {
   document.querySelectorAll('.support-view').forEach(v => v.classList.remove('active'));
@@ -1072,6 +1023,285 @@ function filterIssues() {
 
 buildFAQ();
 buildBrowse();
+
+// ══════════════════════════════════════════
+// MULTI-CUSTOMER ONBOARDING TRACKER
+// ══════════════════════════════════════════
+
+const OB_STEPS = [
+  {
+    id: 1, title: "Prepare the Contract & Add to Sales Sheet", owner: "Sales Team",
+    checks: [
+      { id:"s1c1", label:"Prepare the contract and warranty card" },
+      { id:"s1c2", label:"Send both documents to the customer via email" },
+      { id:"s1c3", label:"Obtain the <strong>signed contract</strong> from the customer before proceeding" },
+      { id:"s1c4", label:"Add customer details to the Capture Sales Sheet for shipping" }
+    ],
+    extra: `<div class="note-box" style="margin-top:14px;"><strong>🔗 Links</strong><a href="https://docs.google.com/spreadsheets/d/13I4H8JCY7VqOWhQKbv0Gx-1wcDc0rdQ5FP6qPoYAfNo/edit?gid=1230923945#gid=1230923945" target="_blank" style="color:#18958f;font-weight:600;">Capture Sales Sheet ↗</a> &nbsp;·&nbsp; <a href="https://docs.google.com/document/d/119xd_Xsos68Et8jhcRPTeF4X4qNy__d8Vc7VewoLUXI/edit?tab=t.0" target="_blank" style="color:#18958f;font-weight:600;">Warranty Card Template ↗</a></div>`
+  },
+  {
+    id: 2, title: "Device Shipping & Access Setup", owner: "Sales / Operations Team",
+    checks: [
+      { id:"s2c1", label:"Confirm shipping address with the customer" },
+      { id:"s2c2", label:"Dispatch the Capture device" },
+      { id:"s2c3", label:"Share the assigned <strong>Device ID</strong> with the customer once the device is shipped" }
+    ],
+    extra: `<div class="warn-box" style="margin-top:14px;"><strong>⚠️ Important</strong>Do not share the Device ID before the device has been physically shipped.</div>
+    <div class="section-label" style="margin-top:16px;">Verify kit contents before shipping</div>
+    <table><thead><tr><th>Item</th><th>Status</th></tr></thead><tbody>
+      <tr><td>Capture Device</td><td>✅ Included</td></tr>
+      <tr><td>65W Adapter</td><td>✅ Included</td></tr>
+      <tr><td>Type-C Cable</td><td>✅ Included</td></tr>
+      <tr><td>20,000 mAh Power Bank <span style="font-size:11px;background:#e1fffe;color:#103c3a;padding:2px 7px;border-radius:10px;font-weight:600;margin-left:4px;">India only</span></td><td>✅ Included</td></tr>
+    </tbody></table>`
+  },
+  {
+    id: 3, title: "Share the Required Accessories List", owner: "Sales / Support Team · Before device arrives",
+    checks: [
+      { id:"s3c1", label:"<strong>Tripod</strong> — to mount the Capture device at the ground" },
+      { id:"s3c2", label:"<strong>SIM Card</strong> — if the ground doesn't have Wi-Fi" },
+      { id:"s3c3", label:"<strong>Power Converter</strong> — if required for their country/region" }
+    ],
+    extra: `<div class="tip-box" style="margin-top:14px;"><strong>💡 SIM tip</strong>Ask the customer which region they're in. We can recommend a provider already configured with the correct APN settings — this avoids connectivity issues later.</div>`
+  },
+  {
+    id: 4, title: "Verify the Streaming Setup", owner: "Support / Onboarding Team · Before first match",
+    checks: [
+      { id:"s4c1", label:"Live Streaming is enabled on the YouTube account (activation takes up to 24 hours)" },
+      { id:"s4c2", label:"<strong>Feature Eligibility</strong> is enabled in YouTube Studio" },
+      { id:"s4c3", label:"Account Verification is completed" },
+      { id:"s4c4", label:"Reference screenshot shared with customer if needed" }
+    ],
+    extra: `<div class="section-label" style="margin-top:14px;">Streaming destination options</div>
+    <table><thead><tr><th>Option</th><th>Notes</th></tr></thead><tbody>
+      <tr><td><strong>CricHeroes Channel</strong></td><td>Simplest — no extra setup required</td></tr>
+      <tr><td><strong>Customer's YouTube Channel</strong> ✅ Recommended</td><td>Gives customer full control and branding</td></tr>
+    </tbody></table>`
+  }
+];
+
+const OB_SIGNOFF = [
+  { id:"fin1", label:"Contract signed and filed" },
+  { id:"fin2", label:"Device shipped, Device ID shared" },
+  { id:"fin3", label:"Accessories checklist sent" },
+  { id:"fin4", label:"Streaming destination confirmed" },
+  { id:"fin5", label:"YouTube account verified (if applicable)" },
+  { id:"fin6", label:"Setup video shared with customer" },
+  { id:"fin7", label:"First test stream completed" },
+  { id:"fin8", label:"Customer can start/stop streams independently" }
+];
+
+const ALL_CHECK_IDS = OB_STEPS.flatMap(s => s.checks.map(c => c.id)).concat(OB_SIGNOFF.map(c => c.id));
+let currentObId = null;
+
+function loadObs() {
+  try { return JSON.parse(localStorage.getItem('capture_obs') || '[]'); } catch(e) { return []; }
+}
+function saveObs(obs) { localStorage.setItem('capture_obs', JSON.stringify(obs)); }
+
+function obProgress(ob) {
+  const total = ALL_CHECK_IDS.length;
+  const done = ALL_CHECK_IDS.filter(id => ob.checks[id]).length;
+  return { done, total, pct: Math.round(done / total * 100) };
+}
+
+function obStatus(ob) {
+  const { done, total } = obProgress(ob);
+  if (done === 0) return { label: 'Not Started', cls: 'ob-status-new' };
+  if (done === total) return { label: 'Completed', cls: 'ob-status-done' };
+  return { label: 'In Progress', cls: 'ob-status-progress' };
+}
+
+function renderObList() {
+  const obs = loadObs();
+  const cards = document.getElementById('ob-cards');
+  const empty = document.getElementById('ob-empty');
+  cards.innerHTML = '';
+  if (!obs.length) { empty.style.display = 'block'; return; }
+  empty.style.display = 'none';
+  obs.slice().reverse().forEach(ob => {
+    const { done, total, pct } = obProgress(ob);
+    const { label, cls } = obStatus(ob);
+    const initials = ob.name.split(' ').map(w => w[0]).slice(0,2).join('').toUpperCase();
+    const meta = [ob.deviceId, ob.region, ob.streaming === 'youtube' ? 'YouTube' : ob.streaming === 'cricheroes' ? 'CricHeroes' : ''].filter(Boolean).join(' · ');
+    const card = document.createElement('div');
+    card.className = 'ob-customer-card';
+    card.onclick = () => openOb(ob.id);
+    card.innerHTML = `
+      <div class="ob-avatar">${initials}</div>
+      <div class="ob-card-info">
+        <div class="ob-card-name">${ob.name}</div>
+        <div class="ob-card-meta">${meta || 'Started ' + ob.startDate}</div>
+      </div>
+      <div class="ob-progress-wrap">
+        <div class="ob-progress-label"><span>${done}/${total} tasks</span><span>${pct}%</span></div>
+        <div class="ob-progress-bar-bg"><div class="ob-progress-bar-fill" style="width:${pct}%"></div></div>
+      </div>
+      <div class="ob-status-badge ${cls}">${label}</div>`;
+    cards.appendChild(card);
+  });
+}
+
+function openOb(id) {
+  const obs = loadObs();
+  const ob = obs.find(o => o.id === id);
+  if (!ob) return;
+  currentObId = id;
+  document.getElementById('ob-list').style.display = 'none';
+  document.getElementById('ob-detail').style.display = 'block';
+  document.getElementById('ob-detail-name').textContent = ob.name;
+  const meta = [ob.deviceId && 'Device: ' + ob.deviceId, ob.region, ob.streaming === 'youtube' ? 'YouTube' : ob.streaming === 'cricheroes' ? 'CricHeroes' : ''].filter(Boolean).join(' · ');
+  document.getElementById('ob-detail-meta').textContent = (meta || '') + ' · Started ' + ob.startDate;
+  renderObSteps(ob);
+}
+
+function renderObSteps(ob) {
+  const container = document.getElementById('ob-steps-container');
+  container.innerHTML = '';
+
+  // Steps 1–4
+  OB_STEPS.forEach(step => {
+    const allDone = step.checks.every(c => ob.checks[c.id]);
+    const div = document.createElement('div');
+    div.className = 'step-card' + (allDone ? ' done' : '');
+    div.id = 'ostep' + step.id;
+    div.innerHTML = `
+      <div class="step-header" onclick="this.closest('.step-card').classList.toggle('open')">
+        <div class="step-num">${allDone ? '✓' : step.id}</div>
+        <div class="step-info">
+          <div class="step-title">${step.title}</div>
+          <div class="step-owner">Owner: ${step.owner}</div>
+        </div>
+        <div class="step-arrow">▾</div>
+      </div>
+      <div class="step-body">
+        <ul class="checklist">
+          ${step.checks.map(c => `
+            <li>
+              <input type="checkbox" id="${ob.id}_${c.id}" ${ob.checks[c.id] ? 'checked' : ''} onchange="toggleCheck('${ob.id}','${c.id}',this.checked)">
+              <label for="${ob.id}_${c.id}">${c.label}</label>
+            </li>`).join('')}
+        </ul>
+        ${step.extra}
+      </div>`;
+    container.appendChild(div);
+  });
+
+  // Setup Videos
+  container.insertAdjacentHTML('beforeend', `
+    <div class="section-label">Setup videos — share based on connectivity type</div>
+    <div class="card" style="padding:0 22px 20px;">
+      <table style="margin-top:16px;">
+        <thead><tr><th>Topic</th><th>English</th><th>Hindi</th></tr></thead>
+        <tbody>
+          <tr><td>Wi-Fi Setup</td><td><a class="video-link vl-en" href="https://youtu.be/SyF50sp5-EI" target="_blank">▶ Watch</a></td><td><a class="video-link vl-hi" href="https://youtu.be/NslVb2SADoU" target="_blank">▶ Watch</a></td></tr>
+          <tr><td>SIM Card Setup</td><td><a class="video-link vl-en" href="https://youtu.be/jjlEYLlfA1w" target="_blank">▶ Watch</a></td><td><a class="video-link vl-hi" href="https://youtu.be/XKIcDnfsoOo" target="_blank">▶ Watch</a></td></tr>
+          <tr><td>Add Live Streamer Video</td><td><a class="video-link vl-en" href="https://youtu.be/3wNPiqn4pwk" target="_blank">▶ Watch</a></td><td><a class="video-link vl-hi" href="https://youtu.be/kRK-8g8qPvs" target="_blank">▶ Watch</a></td></tr>
+          <tr><td>Capture with Wi-Fi (overview)</td><td><a class="video-link vl-en" href="https://youtu.be/VUhb-lp9kJM?si=daDqL0tyZkDB53VJ" target="_blank">▶ Watch</a></td><td style="color:#94a3b8;">—</td></tr>
+          <tr><td>Capture with SIM Card (overview)</td><td><a class="video-link vl-en" href="https://youtu.be/AJkhgpG0KhA?si=Jc3SVMCNCZT484QB" target="_blank">▶ Watch</a></td><td style="color:#94a3b8;">—</td></tr>
+          <tr><td>Moving Capture Streams</td><td colspan="2"><a class="video-link vl-en" href="https://www.youtube.com/watch?v=_UgGIh1zCDs" target="_blank">▶ Watch</a> &nbsp;<a class="video-link vl-en" href="https://www.youtube.com/live/nrFNa8cDHGM?si=tdt4_7jnzr36aj1X" target="_blank">▶ Watch</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-label">LED indicator guide</div>
+    <div class="card" style="padding:14px 22px 18px;">
+      <div class="led-row"><div class="led-dot" style="background:#e21c28;animation:blink 1s infinite;"></div><div class="led-status">Red — Blinking</div><div class="led-action">Camera starting up. Wait — this is normal.</div></div>
+      <div class="led-row"><div class="led-dot" style="background:#e21c28;"></div><div class="led-status">Red — Stable</div><div class="led-action">Camera is ready. Waiting for internet.</div></div>
+      <div class="led-row"><div class="led-dot" style="background:#eab308;"></div><div class="led-status">Yellow</div><div class="led-action">No internet. Check SIM / Wi-Fi credentials.</div></div>
+      <div class="led-row"><div class="led-dot" style="background:#3b82f6;"></div><div class="led-status">Blue</div><div class="led-action">Internet connected. Camera is capturing.</div></div>
+      <div class="led-row"><div class="led-dot" style="background:#22c55e;"></div><div class="led-status">Green</div><div class="led-action">Camera is live. Stream is active.</div></div>
+    </div>
+
+    <div class="section-label">Onboarding sign-off checklist</div>
+    <div class="card" style="padding:16px 22px 20px;">
+      <div class="completion-grid">
+        ${OB_SIGNOFF.map(c => `
+          <div class="completion-item">
+            <input type="checkbox" id="${ob.id}_${c.id}" ${ob.checks[c.id] ? 'checked' : ''} onchange="toggleCheck('${ob.id}','${c.id}',this.checked)">
+            <label for="${ob.id}_${c.id}">${c.label}</label>
+          </div>`).join('')}
+      </div>
+    </div>
+
+    <div class="section-label">Escalation</div>
+    <div class="card" style="padding:18px 22px;">
+      <p style="font-size:14px;color:#374151;line-height:1.6;">If an issue cannot be resolved remotely, escalate to the Product Team with:</p>
+      <ul style="margin-top:10px;padding-left:20px;font-size:14px;line-height:2;color:#374151;">
+        <li>Device ID</li><li>LED status at the time of the issue</li>
+        <li>Connectivity type (Wi-Fi or SIM)</li>
+        <li>Screenshot or video of the issue (if available)</li>
+        <li>Steps already tried</li>
+      </ul>
+    </div>`);
+}
+
+function toggleCheck(obId, checkId, val) {
+  const obs = loadObs();
+  const ob = obs.find(o => o.id === obId);
+  if (!ob) return;
+  ob.checks[checkId] = val;
+  saveObs(obs);
+  // Update step card done state without full re-render
+  OB_STEPS.forEach(step => {
+    const allDone = step.checks.every(c => ob.checks[c.id]);
+    const card = document.getElementById('ostep' + step.id);
+    if (card) {
+      card.classList.toggle('done', allDone);
+      const num = card.querySelector('.step-num');
+      if (num) num.textContent = allDone ? '✓' : step.id;
+    }
+  });
+}
+
+function showObList() {
+  currentObId = null;
+  document.getElementById('ob-detail').style.display = 'none';
+  document.getElementById('ob-list').style.display = 'block';
+  renderObList();
+}
+
+function showObModal() {
+  document.getElementById('ob-name').value = '';
+  document.getElementById('ob-device').value = '';
+  document.getElementById('ob-region').value = '';
+  document.getElementById('ob-stream').value = '';
+  document.getElementById('ob-modal-overlay').classList.add('visible');
+  setTimeout(() => document.getElementById('ob-name').focus(), 100);
+}
+function hideObModal() {
+  document.getElementById('ob-modal-overlay').classList.remove('visible');
+}
+
+function createOb() {
+  const name = document.getElementById('ob-name').value.trim();
+  if (!name) { document.getElementById('ob-name').focus(); return; }
+  const obs = loadObs();
+  const checks = {};
+  ALL_CHECK_IDS.forEach(id => checks[id] = false);
+  const ob = {
+    id: 'ob_' + Date.now(),
+    name,
+    deviceId: document.getElementById('ob-device').value.trim(),
+    region: document.getElementById('ob-region').value.trim(),
+    streaming: document.getElementById('ob-stream').value,
+    startDate: new Date().toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' }),
+    checks
+  };
+  obs.push(ob);
+  saveObs(obs);
+  hideObModal();
+  openOb(ob.id);
+}
+
+function confirmDeleteOb() {
+  if (!confirm('Delete this onboarding? This cannot be undone.')) return;
+  const obs = loadObs().filter(o => o.id !== currentObId);
+  saveObs(obs);
+  showObList();
+}
+
+renderObList();
 </script>
 </body>
 </html>
