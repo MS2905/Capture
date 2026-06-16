@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capture Support Knowledgebase</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #f0f4f8;
+    color: #1a202c;
+    min-height: 100vh;
+  }
+
+  /* ── Header ── */
+  .header {
+    background: #1a1a2e;
+    color: white;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  .header-logo {
+    width: 38px; height: 38px;
+    background: #e63946;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+  .header-title { font-size: 18px; font-weight: 700; }
+  .header-sub { font-size: 12px; color: #94a3b8; margin-top: 2px; }
+  .tab-bar {
+    display: flex; gap: 4px; margin-left: auto;
+  }
+  .tab-btn {
+    padding: 7px 16px; border-radius: 6px; border: none; cursor: pointer;
+    font-size: 13px; font-weight: 500; transition: all 0.2s;
+  }
+  .tab-btn.active { background: #e63946; color: white; }
+  .tab-btn:not(.active) { background: rgba(255,255,255,0.1); color: #cbd5e1; }
+  .tab-btn:not(.active):hover { background: rgba(255,255,255,0.2); }
+
+  /* ── Layout ── */
+  .container { max-width: 860px; margin: 0 auto; padding: 24px 16px; }
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* ── Chat View ── */
+  .chat-intro {
+    background: white; border-radius: 12px; padding: 20px 24px;
+    margin-bottom: 16px; border-left: 4px solid #e63946;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  .chat-intro h2 { font-size: 16px; margin-bottom: 6px; }
+  .chat-intro p { font-size: 14px; color: #64748b; line-height: 1.5; }
+
+  .chat-window {
+    background: white; border-radius: 12px; overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    min-height: 380px;
+    display: flex; flex-direction: column;
+  }
+  .chat-messages {
+    flex: 1; padding: 20px; overflow-y: auto;
+    display: flex; flex-direction: column; gap: 14px;
+    min-height: 320px; max-height: 500px;
+  }
+
+  .msg { display: flex; gap: 10px; align-items: flex-start; }
+  .msg.user { flex-direction: row-reverse; }
+
+  .msg-avatar {
+    width: 32px; height: 32px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; flex-shrink: 0; font-weight: 700;
+  }
+  .msg.bot .msg-avatar { background: #e63946; color: white; }
+  .msg.user .msg-avatar { background: #e2e8f0; color: #475569; }
+
+  .msg-bubble {
+    max-width: 78%; padding: 12px 16px; border-radius: 14px;
+    font-size: 14px; line-height: 1.6;
+  }
+  .msg.bot .msg-bubble {
+    background: #f8fafc; border: 1px solid #e2e8f0;
+    border-top-left-radius: 4px;
+  }
+  .msg.user .msg-bubble {
+    background: #1a1a2e; color: white;
+    border-top-right-radius: 4px;
+  }
+  .msg-bubble strong { display: block; margin-bottom: 4px; color: #e63946; }
+  .msg-bubble .solution { margin-top: 8px; }
+  .msg-bubble .special-case {
+    margin-top: 10px; padding: 10px 12px; background: #fff7ed;
+    border-left: 3px solid #f59e0b; border-radius: 6px;
+    font-size: 13px; color: #92400e;
+  }
+  .msg-bubble .special-case::before {
+    content: "⚠️ Special Case: ";
+    font-weight: 600;
+  }
+  .msg-bubble .escalate {
+    margin-top: 10px; padding: 10px 12px; background: #fef2f2;
+    border-left: 3px solid #e63946; border-radius: 6px;
+    font-size: 13px; color: #991b1b;
+  }
+  .msg-bubble .escalate::before {
+    content: "🚨 Escalate to Product Team if: ";
+    font-weight: 600;
+    display: block; margin-bottom: 4px;
+  }
+  .msg-bubble ul { padding-left: 16px; margin-top: 6px; }
+  .msg-bubble li { margin-bottom: 4px; }
+
+  .suggestions {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;
+  }
+  .suggestion-chip {
+    background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;
+    border-radius: 20px; padding: 5px 12px; font-size: 12px;
+    cursor: pointer; transition: all 0.15s;
+  }
+  .suggestion-chip:hover { background: #dbeafe; }
+
+  .chat-input-row {
+    display: flex; gap: 10px; padding: 14px 16px;
+    border-top: 1px solid #e2e8f0; background: #fafafa;
+  }
+  .chat-input {
+    flex: 1; border: 1.5px solid #e2e8f0; border-radius: 8px;
+    padding: 10px 14px; font-size: 14px; outline: none;
+    transition: border-color 0.2s;
+  }
+  .chat-input:focus { border-color: #e63946; }
+  .chat-send {
+    background: #e63946; color: white; border: none; border-radius: 8px;
+    padding: 10px 18px; font-size: 14px; font-weight: 600;
+    cursor: pointer; transition: background 0.2s;
+  }
+  .chat-send:hover { background: #c0303b; }
+
+  /* ── Browse View ── */
+  .browse-search {
+    position: relative; margin-bottom: 20px;
+  }
+  .browse-search input {
+    width: 100%; padding: 12px 16px 12px 44px;
+    border: 1.5px solid #e2e8f0; border-radius: 10px; font-size: 15px;
+    background: white; outline: none; transition: border-color 0.2s;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  }
+  .browse-search input:focus { border-color: #e63946; }
+  .browse-search::before {
+    content: "🔍"; position: absolute; left: 14px; top: 50%;
+    transform: translateY(-50%); font-size: 16px;
+  }
+
+  .category-tag {
+    display: inline-block; padding: 3px 10px; border-radius: 12px;
+    font-size: 11px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.5px; margin-bottom: 8px;
+  }
+  .cat-power { background: #fee2e2; color: #991b1b; }
+  .cat-connectivity { background: #dbeafe; color: #1e40af; }
+  .cat-streaming { background: #d1fae5; color: #065f46; }
+  .cat-app { background: #ede9fe; color: #5b21b6; }
+  .cat-video { background: #fef3c7; color: #92400e; }
+  .cat-audio { background: #fce7f3; color: #9d174d; }
+
+  .issue-card {
+    background: white; border-radius: 12px; margin-bottom: 12px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06); overflow: hidden;
+    border: 1px solid #f1f5f9; transition: box-shadow 0.2s;
+  }
+  .issue-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+  .issue-card.hidden { display: none; }
+
+  .issue-header {
+    padding: 16px 20px; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px;
+  }
+  .issue-header:hover { background: #fafafa; }
+  .issue-title { font-size: 15px; font-weight: 600; flex: 1; }
+  .issue-arrow {
+    font-size: 18px; transition: transform 0.25s; color: #94a3b8;
+    flex-shrink: 0;
+  }
+  .issue-card.open .issue-arrow { transform: rotate(180deg); }
+
+  .issue-body {
+    display: none; padding: 0 20px 18px;
+    border-top: 1px solid #f1f5f9;
+    animation: slideDown 0.2s ease;
+  }
+  .issue-card.open .issue-body { display: block; }
+
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .issue-body .solution-label {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.6px; color: #64748b; margin-top: 14px; margin-bottom: 6px;
+  }
+  .issue-body .solution-text {
+    font-size: 14px; line-height: 1.7; color: #374151;
+    white-space: pre-line;
+  }
+  .issue-body .special-box {
+    margin-top: 12px; padding: 12px 14px; background: #fff7ed;
+    border-left: 3px solid #f59e0b; border-radius: 6px;
+    font-size: 13px; color: #78350f; line-height: 1.6;
+  }
+  .issue-body .special-box strong {
+    display: block; margin-bottom: 4px; color: #92400e;
+  }
+  .issue-body .escalate-box {
+    margin-top: 12px; padding: 12px 14px; background: #fef2f2;
+    border-left: 3px solid #e63946; border-radius: 6px;
+    font-size: 13px; color: #7f1d1d; line-height: 1.6;
+  }
+  .issue-body .escalate-box strong {
+    display: block; margin-bottom: 4px; color: #991b1b;
+  }
+
+  .no-results {
+    text-align: center; padding: 40px; color: #94a3b8;
+    display: none;
+  }
+  .no-results.visible { display: block; }
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center; padding: 20px; font-size: 12px; color: #94a3b8;
+    margin-top: 12px;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-logo">📷</div>
+  <div>
+    <div class="header-title">Capture Support Knowledgebase</div>
+    <div class="header-sub">CricHeroes · Internal & Customer Support</div>
+  </div>
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchView('chat')">💬 Ask a Question</button>
+    <button class="tab-btn" onclick="switchView('browse')">📋 Browse All Issues</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ══ CHAT VIEW ══ -->
+  <div class="view active" id="view-chat">
+    <div class="chat-intro">
+      <h2>How can we help?</h2>
+      <p>Describe the issue you're facing and get an instant answer. You can type in natural language — e.g. "red light blinking", "stream not starting", "SIM not connecting".</p>
+    </div>
+    <div class="chat-window">
+      <div class="chat-messages" id="chatMessages">
+        <div class="msg bot">
+          <div class="msg-avatar">C</div>
+          <div class="msg-bubble">
+            Hi! I'm the Capture support assistant. Tell me what's happening with the device and I'll help you fix it.
+            <div class="suggestions" id="quickSuggestions">
+              <span class="suggestion-chip" onclick="askQuestion('red light blinking')">Red light blinking</span>
+              <span class="suggestion-chip" onclick="askQuestion('no internet wifi')">WiFi shows no internet</span>
+              <span class="suggestion-chip" onclick="askQuestion('SIM not connecting')">SIM not connecting</span>
+              <span class="suggestion-chip" onclick="askQuestion('stream stuck creating')">Stream stuck on Creating</span>
+              <span class="suggestion-chip" onclick="askQuestion('black screen')">Black screen</span>
+              <span class="suggestion-chip" onclick="askQuestion('video laggy')">Video is laggy</span>
+              <span class="suggestion-chip" onclick="askQuestion('how to end stream')">How to end stream</span>
+              <span class="suggestion-chip" onclick="askQuestion('score ticker not showing')">Score ticker missing</span>
+              <span class="suggestion-chip" onclick="askQuestion('wifi setup screen not showing')">Setup screen missing</span>
+              <span class="suggestion-chip" onclick="askQuestion('hotspot security settings')">Hotspot won't connect</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="chat-input-row">
+        <input class="chat-input" id="chatInput" type="text" placeholder="Describe the issue…" onkeydown="if(event.key==='Enter') sendMessage()" />
+        <button class="chat-send" onclick="sendMessage()">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ BROWSE VIEW ══ -->
+  <div class="view" id="view-browse">
+    <div class="browse-search">
+      <input type="text" id="browseSearch" placeholder="Search issues…" oninput="filterIssues()" />
+    </div>
+    <div id="issueList"></div>
+    <div class="no-results" id="noResults">No matching issues found. Try different keywords.</div>
+  </div>
+
+</div>
+
+<div class="footer">Capture Support Knowledgebase · CricHeroes · For internal and customer use</div>
+
+<script>
+// ══════════════════════════════════════════
+// KNOWLEDGE BASE DATA
+// ══════════════════════════════════════════
+const KB = [
+  {
+    id: 1,
+    category: "power",
+    categoryLabel: "Power",
+    categoryClass: "cat-power",
+    title: "Camera only shows a blinking red light",
+    keywords: ["red", "blink", "blinking", "red light", "power", "adapter", "cable", "not starting", "startup"],
+    solution: `Root cause: Power supply problem — incorrect adapter, cable, or SD card issue.
+
+Work through the following checks in order:
+
+1. Adapter — Confirm the customer is using the CricHeroes-provided 65W adapter. If powering via a power bank, confirm they are using the cable provided with the kit.
+2. Cable — Must be USB-C to USB-C (C2C). A USB-A to USB-C cable will not work reliably.
+3. SD Card — Check whether the SD card has shifted or come loose. Ask the customer to reseat it firmly and restart the device.`,
+    specialCase: `In some countries the CricHeroes adapter is not compatible with local voltage. Ask the customer to use a power converter that ensures the camera receives exactly 12V / 3A.\n\nIf the customer is powering the device from a power bank that is being charged at the same time, the device will not function properly and the red light will keep blinking. The power bank must not be connected to a charger while it is powering the Capture device.`,
+    escalate: null
+  },
+  {
+    id: 2,
+    category: "connectivity",
+    categoryLabel: "Connectivity",
+    categoryClass: "cat-connectivity",
+    title: "Wi-Fi setup is complete, but the app shows 'No Internet'",
+    keywords: ["wifi", "wi-fi", "no internet", "internet", "connected", "app", "not connected", "wifi setup"],
+    solution: `Root cause: App response delay after Wi-Fi setup, or Wi-Fi not actually connected.
+
+1. Ask the customer to fully close the app and reopen it.
+2. Check the LED on the Capture device — it should be blue (internet connected). If it remains yellow, the Wi-Fi connection did not go through. Ask the customer to retry the Wi-Fi setup.
+3. Confirm that Location Access is enabled for the CricHeroes app on the customer's phone.`,
+    specialCase: null,
+    escalate: null
+  },
+  {
+    id: 3,
+    category: "connectivity",
+    categoryLabel: "Connectivity",
+    categoryClass: "cat-connectivity",
+    title: "SIM is inserted, but the blue LED is not showing",
+    keywords: ["sim", "blue light", "yellow", "inserted", "sim card", "not blue", "gsm", "sim not working", "jio"],
+    solution: `Root cause: SIM inserted incorrectly, or device needs a restart to detect it.
+
+1. Ask the customer to remove the SIM and reinsert it correctly: the chip side must face the lens, and the curved edge must point downward into the slot.
+2. Ask the customer to restart the Capture device and wait for the LED to update.
+3. For Jio SIM users (India only): Jio requires specific APN configuration. Coordinate with the network configuration team to complete this setup before troubleshooting further.`,
+    specialCase: `If the SIM is correctly inserted and the device has been restarted but the LED remains yellow, the SIM's network is not yet configured with the camera's APN settings. Ask the customer to connect to Wi-Fi (to bring the LED to blue) and keep the device powered on, then escalate to the Product Team to verify network compatibility and configure the APN.`,
+    escalate: `Escalate to the Product Team if the LED remains yellow after correct SIM insertion and a restart.`
+  },
+  {
+    id: 4,
+    category: "app",
+    categoryLabel: "App",
+    categoryClass: "cat-app",
+    title: "Preview is not showing",
+    keywords: ["preview", "no preview", "preview not showing", "angle", "ap mode", "camera wifi"],
+    solution: `Root cause: The customer's phone is not connected to the Capture device's own Wi-Fi (AP mode), which is required to view the preview.
+
+1. Ask the customer to connect their phone to the Capture device's Wi-Fi network — this is separate from their home or ground Wi-Fi.
+2. Once connected, ask them to open the app and check the preview again.
+
+Note: The phone only needs to stay on the Capture device's Wi-Fi while setting the camera angle. After that, they can reconnect to their regular internet.`,
+    specialCase: null,
+    escalate: null
+  },
+  {
+    id: 5,
+    category: "streaming",
+    categoryLabel: "Streaming",
+    categoryClass: "cat-streaming",
+    title: "Clicked 'Go Live' but stream status is stuck on 'Creating'",
+    keywords: ["creating", "stuck", "go live", "stream not starting", "creating stream", "loading"],
+    solution: `Root cause: YouTube initialisation delay, or app/device needs a refresh.
+
+1. Wait 2–4 minutes — YouTube can take time to start the stream.
+2. If it still hasn't started, force-close the app, reopen it, and try going live again.
+3. If still stuck, restart the Capture device, then attempt to go live once more.`,
+    specialCase: null,
+    escalate: `If the stream does not start after restarting the device and retrying, escalate to the Product Team for debugging.`
+  },
+  {
+    id: 6,
+    category: "streaming",
+    categoryLabel: "Streaming",
+    categoryClass: "cat-streaming",
+    title: "Score ticker is not showing",
+    keywords: ["score", "ticker", "score ticker", "overlay", "scoreboard", "not showing"],
+    solution: `Root cause: Internet loading issue causing the ticker overlay to not render.
+
+1. Ask the customer to pause the stream and resume it — the ticker should reappear.
+2. If it still does not show, ask them to create a new stream using a different theme and check again.
+3. If neither step works, ask the customer to restart the Capture device and try once more.`,
+    specialCase: null,
+    escalate: `If the ticker is still missing after a device restart, escalate to the Product Team.`
+  },
+  {
+    id: 7,
+    category: "streaming",
+    categoryLabel: "Streaming",
+    categoryClass: "cat-streaming",
+    title: "How to end the stream after the match",
+    keywords: ["end stream", "stop stream", "end streaming", "how to end", "finish", "stop"],
+    solution: `There are two ways to end the stream. Use whichever is easier:
+
+Method 1 (via three dots):
+Open the match → tap the three-dot menu (⋮) in the top right → select "End Streaming" → select the device → tap "End Stream".
+
+Method 2 (via Settings):
+Open the match → tap the Settings icon → tap "Go Live" → select "Via Capture" → select the Device ID → tap "End Stream".`,
+    specialCase: null,
+    escalate: null
+  },
+  {
+    id: 8,
+    category: "connectivity",
+    categoryLabel: "Connectivity",
+    categoryClass: "cat-connectivity",
+    title: "Mobile hotspot is not connecting to Capture",
+    keywords: ["hotspot", "mobile hotspot", "hotspot not connecting", "same phone", "personal hotspot", "wpa", "wpa3", "security"],
+    solution: `Root cause: Same phone used for both the app and the hotspot, or incompatible hotspot security settings.
+
+1. Confirm that the phone running the CricHeroes app and the phone providing the hotspot are two different devices. A single phone cannot do both simultaneously — this is a hard requirement.
+2. Check the hotspot's security settings on the phone providing the hotspot. The Capture device supports WPA2-Personal and WPA2/WPA3-Personal only. WPA3-Personal alone is not supported. Change the security type if needed.`,
+    specialCase: null,
+    escalate: null
+  },
+  {
+    id: 9,
+    category: "streaming",
+    categoryLabel: "Streaming",
+    categoryClass: "cat-streaming",
+    title: "A different or wrong match stream is showing",
+    keywords: ["wrong match", "other match", "different match", "glitch", "wrong stream"],
+    solution: `Root cause: Known app glitch causing the wrong match stream to display.
+
+1. End the current stream.
+2. Create a new live stream for the correct match.`,
+    specialCase: null,
+    escalate: null
+  },
+  {
+    id: 10,
+    category: "video",
+    categoryLabel: "Video Quality",
+    categoryClass: "cat-video",
+    title: "Video is very laggy or keeps stopping",
+    keywords: ["laggy", "lag", "buffering", "stopping", "slow", "choppy", "speed", "internet speed", "mbps"],
+    solution: `Root cause: Insufficient or unstable internet speed.
+
+1. Use the speed test feature in the mobile app to check the current upload speed.
+2. A minimum of 1 Mbps upload speed is required for streaming.
+3. If the speed is above 1 Mbps but the issue persists, pull the logs for the specific Match ID and review the error report to identify the cause.`,
+    specialCase: null,
+    escalate: `If the internet speed is sufficient but the issue continues, share the match ID and logs with the Product Team.`
+  },
+  {
+    id: 11,
+    category: "video",
+    categoryLabel: "Video Quality",
+    categoryClass: "cat-video",
+    title: "Camera is not focusing on objects",
+    keywords: ["focus", "blurry", "not focusing", "auto focus", "unfocused", "blur"],
+    solution: `Root cause: Auto-focus needs to be reset.
+
+Ask the customer to adjust the zoom level slightly. This resets the auto-focus and prompts it to lock onto the subject again.`,
+    specialCase: null,
+    escalate: null
+  },
+  {
+    id: 12,
+    category: "app",
+    categoryLabel: "App",
+    categoryClass: "cat-app",
+    title: "Mute, brightness, or zoom changes are not reflecting in the live stream",
+    keywords: ["mute", "brightness", "zoom", "not reflecting", "changes", "settings", "delay", "30 seconds"],
+    solution: `Root cause: Changes to a live stream have a built-in propagation delay of 10–30 seconds. This is expected behaviour, not a bug.
+
+Advise the customer:
+- Set brightness and zoom in the preview before going live — preview reflects changes in real time.
+- Once live, mute and other changes can take up to 30 seconds to appear in the stream.`,
+    specialCase: null,
+    escalate: null
+  },
+  {
+    id: 13,
+    category: "power",
+    categoryLabel: "Power",
+    categoryClass: "cat-power",
+    title: "Stream keeps stopping and camera keeps restarting",
+    keywords: ["restarting", "restart", "stopping", "stream stops", "camera restart", "power bank", "power issue"],
+    solution: `Root cause: The Capture device is not receiving stable, uninterrupted power.
+
+1. Get on a video call with the customer to visually inspect their power setup.
+2. Check whether the power bank is simultaneously charging another device while powering the Capture device.
+3. Check whether multiple devices are drawing from the same power output.
+4. If either of the above is true, ask the customer to disconnect everything else and power only the Capture device from a dedicated source.`,
+    specialCase: null,
+    escalate: null
+  },
+  {
+    id: 14,
+    category: "power",
+    categoryLabel: "Power",
+    categoryClass: "cat-power",
+    title: "Black screen appears once the stream starts",
+    keywords: ["black screen", "blank screen", "black", "dark", "12v", "voltage", "3a", "power"],
+    solution: `Root cause: The power source is not meeting the required output specifications.
+
+The Capture device requires exactly 12V / minimum 3A:
+- Voltage must be 12V — not higher, not lower.
+- Current must be at least 3A — it can be higher, but not below 3A.
+
+Ask the customer to check their power source's output rating and replace it with one that meets these specs.`,
+    specialCase: null,
+    escalate: null
+  },
+  {
+    id: 15,
+    category: "video",
+    categoryLabel: "Video Quality",
+    categoryClass: "cat-video",
+    title: "Pixelated screen at intervals",
+    keywords: ["pixelated", "pixelation", "quality", "blocky", "resolution", "fluctuating", "internet"],
+    solution: `Root cause: Fluctuating internet speed causing inconsistent video quality.
+
+1. Check the internet logs for the match.
+2. Confirm that the upload speed meets the minimum requirement of 1 Mbps.
+3. If the speed is consistently above 1 Mbps but pixelation continues, share the match ID and logs with the Product Team.`,
+    specialCase: null,
+    escalate: `If internet speed is not the cause, report to the Product Team with the match ID and logs.`
+  },
+  {
+    id: 16,
+    category: "connectivity",
+    categoryLabel: "Connectivity",
+    categoryClass: "cat-connectivity",
+    title: "GSM connected but LED remains yellow",
+    keywords: ["gsm", "yellow", "apn", "apn settings", "network", "connected but yellow"],
+    solution: `Root cause: The SIM card's network is not configured with the Capture device's APN settings. This cannot be resolved by the customer or support — it requires the Product Team.
+
+Steps:
+1. Ask the customer to connect the Capture device to Wi-Fi so the LED turns blue.
+2. Ask them to keep the device powered on and connected.
+3. Immediately escalate to the Product Team to configure the APN settings for that SIM and network.`,
+    specialCase: null,
+    escalate: `Always escalate to the Product Team. APN configuration cannot be done by support.`
+  },
+  {
+    id: 17,
+    category: "streaming",
+    categoryLabel: "Streaming",
+    categoryClass: "cat-streaming",
+    title: "Unable to get access token",
+    keywords: ["access token", "token", "channel full", "cricheroes channel", "streaming channel"],
+    solution: `Root cause: All CricHeroes streaming channels are currently occupied and no slots are available.
+
+Option 1 (Recommended): Ask the customer to stream on their own YouTube channel. This provides more control, avoids slot limitations, and is the preferred long-term solution.
+
+Option 2: If the customer must use a CricHeroes channel, ask them to go back and retry 5–6 times until a channel with an available slot appears.`,
+    specialCase: null,
+    escalate: null
+  },
+  {
+    id: 18,
+    category: "streaming",
+    categoryLabel: "Streaming",
+    categoryClass: "cat-streaming",
+    title: "'Ticker not available for this match' error after going live",
+    keywords: ["ticker not available", "ticker error", "premium ticker", "rights", "live streamer", "permission"],
+    solution: `Root cause: The user does not have streaming rights or premium ticker access for this match or tournament.
+
+Option 1: Add the user as a live streamer to the specific match or tournament.
+Option 2: Grant the user a Premium Ticker plan — the error will resolve immediately after it is applied.`,
+    specialCase: null,
+    escalate: null
+  },
+  {
+    id: 19,
+    category: "audio",
+    categoryLabel: "Audio",
+    categoryClass: "cat-audio",
+    title: "Audio is not coming properly",
+    keywords: ["audio", "sound", "no sound", "audio issue", "heating", "power bank heat"],
+    solution: `Root cause: The power bank is overheating, which interferes with audio output.
+
+1. Ask the customer to swap the power bank for a different one.
+2. Check if audio quality improves after the swap.`,
+    specialCase: null,
+    escalate: null
+  },
+  {
+    id: 21,
+    category: "connectivity",
+    categoryLabel: "Connectivity",
+    categoryClass: "cat-connectivity",
+    title: "Wi-Fi setup screen is not showing",
+    keywords: ["setup screen", "wifi screen", "setup not showing", "wi-fi screen", "configuration screen", "not showing setup", "refresh"],
+    solution: `Root cause: The phone is not connected to the Capture device's Wi-Fi (AP mode), which is required for the setup screen to appear.
+
+1. Ask the customer to connect their phone to the Capture device's Wi-Fi network — not their home or ground Wi-Fi.
+2. Confirm that Location Services are enabled for the CricHeroes app on their phone.
+3. Ask them to refresh the page in the app.`,
+    specialCase: null,
+    escalate: null
+  },
+  {
+    id: 22,
+    category: "app",
+    categoryLabel: "General",
+    categoryClass: "cat-app",
+    title: "Live not working / Any other issue not listed here",
+    keywords: ["not working", "live not working", "general issue", "other issue", "nothing working", "catch all", "random", "unknown", "restart"],
+    solution: `For any issue not covered by a specific solution, start with a device restart.
+
+1. Power off the Capture device completely.
+2. Wait 30 seconds.
+3. Power it back on and wait for it to reach a stable LED state (Stable Red, then Blue or Green).
+4. Ask the customer to attempt the action again.`,
+    specialCase: null,
+    escalate: `If restarting does not resolve the issue, escalate to the Product Team with the Device ID, current LED status, connectivity type (Wi-Fi or SIM), and a description of steps already tried.`
+  },
+  {
+    id: 20,
+    category: "app",
+    categoryLabel: "App",
+    categoryClass: "cat-app",
+    title: "User is not enabled for live streaming (YouTube)",
+    keywords: ["not enabled", "live streaming disabled", "youtube eligibility", "not eligible", "youtube live", "minimum criteria"],
+    solution: `Root cause: The customer's YouTube channel does not have live streaming enabled, or has not met YouTube's minimum eligibility criteria.
+
+1. Ask the customer to go to YouTube Studio and open the Admin settings.
+2. Ask them to enable live streaming and complete account verification if not already done.
+
+Note: After enabling, YouTube can take up to 24 hours to activate live streaming on the account.`,
+    specialCase: null,
+    escalate: null
+  }
+];
+
+// ══════════════════════════════════════════
+// CHAT ENGINE
+// ══════════════════════════════════════════
+function switchView(view) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('view-' + view).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+
+function askQuestion(q) {
+  document.getElementById('chatInput').value = q;
+  sendMessage();
+}
+
+function sendMessage() {
+  const input = document.getElementById('chatInput');
+  const query = input.value.trim();
+  if (!query) return;
+  input.value = '';
+
+  appendMessage('user', query);
+  const result = findAnswer(query);
+  setTimeout(() => appendAnswer(result), 400);
+}
+
+function appendMessage(role, text) {
+  const msgs = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = 'msg ' + role;
+  div.innerHTML = `
+    <div class="msg-avatar">${role === 'bot' ? 'C' : 'U'}</div>
+    <div class="msg-bubble">${text}</div>`;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function appendAnswer(matches) {
+  const msgs = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = 'msg bot';
+
+  if (matches.length === 0) {
+    div.innerHTML = `
+      <div class="msg-avatar">C</div>
+      <div class="msg-bubble">
+        I couldn't find an exact match for that issue. Try rephrasing, or switch to <strong style="color:#1d4ed8;cursor:pointer" onclick="document.querySelectorAll('.tab-btn')[1].click()">Browse All Issues</strong> to see the full list.
+      </div>`;
+  } else if (matches.length === 1) {
+    const m = matches[0];
+    div.innerHTML = `
+      <div class="msg-avatar">C</div>
+      <div class="msg-bubble">
+        <strong>${m.title}</strong>
+        <div class="solution">${m.solution.replace(/\n/g, '<br>')}</div>
+        ${m.specialCase ? `<div class="special-case">${m.specialCase}</div>` : ''}
+        ${m.escalate ? `<div class="escalate">${m.escalate}</div>` : ''}
+      </div>`;
+  } else {
+    // Multiple matches — show top result + alternatives
+    const top = matches[0];
+    const alts = matches.slice(1, 3);
+    div.innerHTML = `
+      <div class="msg-avatar">C</div>
+      <div class="msg-bubble">
+        <strong>${top.title}</strong>
+        <div class="solution">${top.solution.replace(/\n/g, '<br>')}</div>
+        ${top.specialCase ? `<div class="special-case">${top.specialCase}</div>` : ''}
+        ${top.escalate ? `<div class="escalate">${top.escalate}</div>` : ''}
+        ${alts.length ? `<div style="margin-top:12px;font-size:13px;color:#64748b;">Related issues that might also help:</div>
+        <div class="suggestions">${alts.map(a => `<span class="suggestion-chip" onclick="askQuestion('${a.title.replace(/'/g, "&#39;")}')">${a.title}</span>`).join('')}</div>` : ''}
+      </div>`;
+  }
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function findAnswer(query) {
+  const q = query.toLowerCase();
+  const scored = KB.map(item => {
+    let score = 0;
+    item.keywords.forEach(kw => {
+      if (q.includes(kw.toLowerCase())) score += kw.split(' ').length * 2;
+    });
+    if (q.includes(item.title.toLowerCase().substring(0, 15))) score += 5;
+    return { ...item, score };
+  }).filter(i => i.score > 0).sort((a, b) => b.score - a.score);
+  return scored;
+}
+
+// ══════════════════════════════════════════
+// BROWSE ENGINE
+// ══════════════════════════════════════════
+function buildBrowse() {
+  const list = document.getElementById('issueList');
+  KB.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'issue-card';
+    card.dataset.search = (item.title + ' ' + item.keywords.join(' ')).toLowerCase();
+    card.innerHTML = `
+      <div class="issue-header" onclick="toggleCard(this)">
+        <div>
+          <span class="category-tag ${item.categoryClass}">${item.categoryLabel}</span>
+          <div class="issue-title">${item.title}</div>
+        </div>
+        <div class="issue-arrow">▾</div>
+      </div>
+      <div class="issue-body">
+        <div class="solution-label">Solution</div>
+        <div class="solution-text">${item.solution}</div>
+        ${item.specialCase ? `<div class="special-box"><strong>⚠️ Special Case</strong>${item.specialCase}</div>` : ''}
+        ${item.escalate ? `<div class="escalate-box"><strong>🚨 Escalate to Product Team</strong>${item.escalate}</div>` : ''}
+      </div>`;
+    list.appendChild(card);
+  });
+}
+
+function toggleCard(header) {
+  const card = header.closest('.issue-card');
+  const isOpen = card.classList.contains('open');
+  document.querySelectorAll('.issue-card.open').forEach(c => c.classList.remove('open'));
+  if (!isOpen) card.classList.add('open');
+}
+
+function filterIssues() {
+  const q = document.getElementById('browseSearch').value.toLowerCase();
+  let visibleCount = 0;
+  document.querySelectorAll('.issue-card').forEach(card => {
+    const match = card.dataset.search.includes(q);
+    card.classList.toggle('hidden', !match);
+    if (match) visibleCount++;
+  });
+  document.getElementById('noResults').classList.toggle('visible', visibleCount === 0);
+}
+
+// Init
+buildBrowse();
+</script>
+</body>
+</html>
