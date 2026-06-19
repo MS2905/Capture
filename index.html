@@ -410,6 +410,13 @@ tr:hover td { background: #fafafa; }
 .cat-audio { background: #fce7f3; color: #9d174d; }
 .no-results { text-align: center; padding: 40px; color: #94a3b8; display: none; }
 .no-results.visible { display: block; }
+.browse-cat-header {
+  display: flex; align-items: center; gap: 12px;
+  padding: 22px 0 10px; margin-top: 4px; margin-bottom: 10px;
+  border-bottom: 2px solid #f1f5f9;
+}
+.browse-cat-header.hidden { display: none; }
+.browse-cat-count { font-size: 12px; color: #94a3b8; font-weight: 500; }
 
 .footer {
   text-align: center; padding: 20px; font-size: 12px; color: #94a3b8; margin-top: 8px;
@@ -496,13 +503,13 @@ tr:hover td { background: #fafafa; }
     </div>
   </div>
   <nav class="main-nav">
-    <button class="nav-btn" onclick="showSection('presales', this)">
+    <button class="nav-btn active" onclick="showSection('presales', this)">
       <span class="nav-icon">🎯</span> Pre-Sales
     </button>
     <button class="nav-btn" onclick="showSection('onboarding', this)">
       <span class="nav-icon">📋</span> Onboarding
     </button>
-    <button class="nav-btn active" onclick="showSection('support', this)">
+    <button class="nav-btn" onclick="showSection('support', this)">
       <span class="nav-icon">🛟</span> Support
     </button>
   </nav>
@@ -513,7 +520,7 @@ tr:hover td { background: #fafafa; }
 <!-- ════════════════════════════════════════
      PRE-SALES SECTION
 ════════════════════════════════════════ -->
-<div class="section" id="section-presales">
+<div class="section active" id="section-presales">
 
   <div class="ps-hero">
     <h2>CricHeroes Capture</h2>
@@ -713,7 +720,7 @@ tr:hover td { background: #fafafa; }
 <!-- ════════════════════════════════════════
      SUPPORT SECTION
 ════════════════════════════════════════ -->
-<div class="section active" id="section-support">
+<div class="section" id="section-support">
 
   <div class="chat-intro">
     <h2>Support Knowledgebase</h2>
@@ -934,6 +941,12 @@ const KB = [
     keywords:["not working","live not working","general issue","other issue","nothing working","catch all","random","unknown","restart"],
     solution:`For any issue not covered by a specific solution, start with a device restart.\n\n1. Power off the Capture device completely.\n2. Wait 30 seconds.\n3. Power it back on and wait for it to reach a stable LED state (Stable Red, then Blue or Green).\n4. Ask the customer to attempt the action again.`,
     specialCase:null, escalate:`If restarting does not resolve the issue, escalate to the Product Team with the Device ID, current LED status, connectivity type (Wi-Fi or SIM), and a description of steps already tried.` },
+  { id:23, category:"streaming", categoryLabel:"Streaming", categoryClass:"cat-streaming",
+    title:"YouTube live stream is stuck on 'Waiting'",
+    keywords:["waiting","stuck waiting","youtube waiting","stream waiting","not going live","internet slow","switch wifi","switch sim"],
+    solution:`Root cause: Insufficient or unstable internet speed preventing the stream from connecting to YouTube.\n\n1. Ask the customer to check their upload speed using the speed test in the CricHeroes app. A minimum of 1 Mbps is required for streaming.\n2. If the speed is below 1 Mbps, ask the customer to switch to an alternative internet source — if on Wi-Fi, switch to a SIM card or mobile hotspot; if on SIM, swap to a different SIM card or connect to Wi-Fi instead.\n3. Once on a stable connection, ask the customer to end the stuck stream and create a new one.`,
+    specialCase:null,
+    escalate:`If the stream remains stuck after switching to a stable internet connection, pull the Match ID logs and share with the Product Team.` },
   { id:20, category:"app", categoryLabel:"App", categoryClass:"cat-app",
     title:"User is not enabled for live streaming (YouTube)",
     keywords:["not enabled","live streaming disabled","youtube eligibility","not eligible","youtube live","minimum criteria"],
@@ -988,38 +1001,65 @@ function findAnswer(query) {
 }
 
 // ── Browse Engine ──
+const CAT_ORDER = [
+  { key:'streaming',    label:'Streaming',    cls:'cat-streaming' },
+  { key:'connectivity', label:'Connectivity', cls:'cat-connectivity' },
+  { key:'power',        label:'Power',        cls:'cat-power' },
+  { key:'video',        label:'Video Quality',cls:'cat-video' },
+  { key:'app',          label:'App',          cls:'cat-app' },
+  { key:'audio',        label:'Audio',        cls:'cat-audio' },
+];
+
 function buildBrowse() {
   const list = document.getElementById('issueList');
-  KB.forEach(item => {
-    const card = document.createElement('div');
-    card.className = 'issue-card';
-    card.dataset.search = (item.title + ' ' + item.keywords.join(' ')).toLowerCase();
-    card.innerHTML = `
-      <div class="issue-header" onclick="toggleCard(this)">
-        <div>
-          <span class="tag ${item.categoryClass}" style="margin-bottom:6px;display:inline-block;">${item.categoryLabel}</span>
-          <div class="issue-title">${item.title}</div>
+  CAT_ORDER.forEach(cat => {
+    const items = KB.filter(i => i.category === cat.key);
+    if (!items.length) return;
+
+    // Category header
+    const hdr = document.createElement('div');
+    hdr.className = 'browse-cat-header';
+    hdr.dataset.category = cat.key;
+    hdr.innerHTML = `<span class="tag ${cat.cls}">${cat.label}</span><span class="browse-cat-count">${items.length} issue${items.length > 1 ? 's' : ''}</span>`;
+    list.appendChild(hdr);
+
+    // Issue cards (no category tag — header covers it)
+    items.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'issue-card';
+      card.dataset.search = (item.title + ' ' + item.keywords.join(' ')).toLowerCase();
+      card.dataset.category = cat.key;
+      card.innerHTML = `
+        <div class="issue-header" onclick="toggleCard(this)">
+          <div class="issue-title" style="padding:2px 0;">${item.title}</div>
+          <div class="issue-arrow">▾</div>
         </div>
-        <div class="issue-arrow">▾</div>
-      </div>
-      <div class="issue-body">
-        <div class="sol-label">Solution</div>
-        <div class="sol-text">${item.solution}</div>
-        ${item.specialCase ? `<div class="warn-box" style="margin-top:10px;"><strong>⚠️ Special Case</strong>${item.specialCase}</div>` : ''}
-        ${item.escalate ? `<div class="escalate-box" style="margin-top:10px;"><strong>🚨 Escalate to Product Team</strong>${item.escalate}</div>` : ''}
-      </div>`;
-    list.appendChild(card);
+        <div class="issue-body">
+          <div class="sol-label">Solution</div>
+          <div class="sol-text">${item.solution}</div>
+          ${item.specialCase ? `<div class="warn-box" style="margin-top:10px;"><strong>⚠️ Special Case</strong>${item.specialCase}</div>` : ''}
+          ${item.escalate ? `<div class="escalate-box" style="margin-top:10px;"><strong>🚨 Escalate to Product Team</strong>${item.escalate}</div>` : ''}
+        </div>`;
+      list.appendChild(card);
+    });
   });
 }
+
 function filterIssues() {
   const q = document.getElementById('browseSearch').value.toLowerCase();
-  let count = 0;
-  document.querySelectorAll('.issue-card').forEach(card => {
-    const match = card.dataset.search.includes(q);
-    card.classList.toggle('hidden', !match);
-    if (match) count++;
+  let total = 0;
+  CAT_ORDER.forEach(cat => {
+    const cards = document.querySelectorAll(`.issue-card[data-category="${cat.key}"]`);
+    let catCount = 0;
+    cards.forEach(card => {
+      const match = card.dataset.search.includes(q);
+      card.classList.toggle('hidden', !match);
+      if (match) { catCount++; total++; }
+    });
+    const hdr = document.querySelector(`.browse-cat-header[data-category="${cat.key}"]`);
+    if (hdr) hdr.classList.toggle('hidden', catCount === 0);
   });
-  document.getElementById('noResults').classList.toggle('visible', count === 0);
+  document.getElementById('noResults').classList.toggle('visible', total === 0);
 }
 
 buildFAQ();
